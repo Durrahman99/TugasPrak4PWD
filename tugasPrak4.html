@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tombol Scroll ke Atas Animasi</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: linear-gradient(to bottom, #fff, #ffe0b2);
+      height: 2500px;
+    }
+
+    /* Tombol animasi */
+    #btnTop {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #ff9800;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 18px;
+      font-size: 16px;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 0.4s, box-shadow 0.3s;
+    }
+
+    #btnTop.show {
+      opacity: 0.6;
+    }
+
+    #btnTop:hover {
+      opacity: 1;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Hi Kids, Mau Akses Ke situs kami?</h1>
+  <p>Scroll ke bawah untuk melihat tombol muncul perlahan.</p>
+
+  <button id="btnTop">Naik ↑</button>
+
+  <script>
+    const btn = document.getElementById("btnTop");
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 500) {
+        btn.classList.add("show");
+      } else {
+        btn.classList.remove("show");
+      }
+    });
+
+    btn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+
+</body>
+</html>
